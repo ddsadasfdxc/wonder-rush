@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#5b3dd8">
+<title>Wonder Rush · 惊奇冲刺</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="game-wrap">
+  <canvas id="game"></canvas>
+
+  <!-- 开始界面 -->
+  <div id="ui-start" class="ui-overlay show">
+    <div class="title-block">
+      <h1 class="logo">WONDER<span>RUSH</span></h1>
+      <p class="subtitle">惊奇冲刺 · 横版跑酷</p>
+      <div class="badge-row">
+        <span class="badge">✦ 自动奔跑</span>
+        <span class="badge">✦ 跳跃/滑铲</span>
+        <span class="badge">✦ 收集惊奇种子</span>
+      </div>
+    </div>
+    <div class="start-controls">
+      <button id="btn-start" class="big-btn">▶ 开始奔跑</button>
+      <div class="howto">
+        <p><b>操作（手机触屏）· 上手玩</b></p>
+        <p><span class="k">轻点</span> 上半屏 = 跳跃（可二段跳）</p>
+        <p><span class="k">长按</span> 上半屏 = 更高跳跃</p>
+        <p><span class="k">点/滑</span> 下半屏 = 滑铲</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 游戏 HUD -->
+  <div id="ui-hud" class="hud hidden">
+    <div class="hud-left">
+      <div class="hud-score"><span class="star">★</span><b id="hud-score">0</b></div>
+      <div class="hud-dist"><span>🏁</span><b id="hud-dist">0</b>m</div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-coins">🪙<b id="hud-coins">0</b></div>
+      <div class="hud-gems">💎<b id="hud-gems">0</b></div>
+    </div>
+    <div class="hud-center-seed">
+      <div class="seed-track" id="seed-track"></div>
+    </div>
+  </div>
+
+  <!-- 结算界面 -->
+  <div id="ui-over" class="ui-overlay hidden">
+    <div class="over-card">
+      <h2 class="over-title">GAME OVER</h2>
+      <p class="over-sub">你的惊奇旅程到此为止</p>
+      <div class="stats">
+        <div class="stat"><span>得分</span><b id="over-score">0</b></div>
+        <div class="stat"><span>距离</span><b id="over-dist">0</b>m</div>
+        <div class="stat"><span>金币</span><b id="over-coins">0</b></div>
+        <div class="stat"><span>宝石</span><b id="over-gems">0</b></div>
+      </div>
+      <div class="grade-row"><span>评级</span><b id="over-grade">C</b></div>
+      <button id="btn-retry" class="big-btn">↻ 再来一次</button>
+    </div>
+  </div>
+
+  <div id="tap-zone-hint" class="hidden"></div>
+</div>
+<script src="src/game.js"></script>
+</body>
+</html>
